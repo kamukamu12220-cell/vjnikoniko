@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コメント管理</title>
+<style>
+body{font-family:system-ui;background:#111;color:#fff;padding:24px}button{padding:12px 18px;margin-right:8px;font-size:16px}#list{margin-top:20px}.row{padding:10px;border-bottom:1px solid #333}
+</style>
+</head>
+<body>
+<h1>コメント管理</h1>
+<button id="clear">全削除</button>
+<button id="openView">表示画面を開く</button>
+<div id="list"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getDatabase, ref, query, limitToLast, onValue, remove } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+import { firebaseConfig } from "./firebase-config.js";
+const app=initializeApp(firebaseConfig), db=getDatabase(app), list=document.querySelector("#list");
+onValue(query(ref(db,"comments"),limitToLast(100)),snap=>{
+  list.innerHTML="";
+  const data=snap.val()||{};
+  Object.values(data).reverse().forEach(v=>{
+    const d=document.createElement("div"); d.className="row"; d.textContent=v.text||""; list.appendChild(d);
+  });
+});
+document.querySelector("#clear").onclick=()=>confirm("全部消す？")&&remove(ref(db,"comments"));
+document.querySelector("#openView").onclick=()=>open("./view.html","_blank");
+</script>
+</body>
+</html>

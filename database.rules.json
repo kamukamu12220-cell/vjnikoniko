@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "comments": {
+      ".read": true,
+      ".write": true,
+      "$commentId": {
+        ".validate": "newData.hasChildren(['text','createdAt']) && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 50"
+      }
+    }
+  }
+}
